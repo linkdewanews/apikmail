@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Light Mode Variables - Elegant & Clean */
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --surface: #ffffff;
+    --surface-light: #f8fafc;
+    --accent: #f1f5f9;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  .dark {
+    /* Dark Mode Variables - Sleek & Professional */
+    --primary: #3b82f6;
+    --primary-light: #60a5fa;
+    --surface: #09090b;
+    --surface-light: #18181b;
+    --accent: #27272a;
+    --danger: #f87171;
+    --success: #34d399;
+    --text: #fafafa;
+    --text-muted: #a1a1aa;
+    --border: #27272a;
+  }
+
+  * { box-sizing: border-box; }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface);
+    color: var(--text);
+    min-height: 100vh;
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes highlightRow {
+    0% { background-color: rgba(59, 130, 246, 0.2); opacity: 0; transform: translateX(-10px); }
+    10% { opacity: 1; transform: translateX(0); }
+    100% { background-color: transparent; }
+  }
+  @keyframes progressAuto {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+  .animate-highlight {
+    animation: highlightRow 1.5s ease-out forwards;
+  }
+  .animate-progress {
+    animation: progressAuto 5s linear forwards;
+  }
+}
+
